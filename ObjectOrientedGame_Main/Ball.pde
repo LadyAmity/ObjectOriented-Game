@@ -18,3 +18,4 @@ class Ball {
     size = minSize;
     sizeSpeed = 0.5;
   }
+}
