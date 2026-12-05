@@ -7,6 +7,7 @@ class Ball {
   float sizeSpeed;
   float minSize;
   float maxSize;
+  float riseTargetY = -1;
   
   Ball(float startX, float startY) {
     position = new PVector(startX, startY);
@@ -33,6 +34,16 @@ class Ball {
       size = constrain(size, minSize, maxSize);
       sizeSpeed *= -1;
     }
+    
+    if (riseTargetY >= 0 && position.y <= riseTargetY && velocity.y < 0) {
+      position.y = riseTargetY;
+      velocity.y = 0;
+      riseTargetY = -1;
+    }
+  }
+  
+  void setRiseDistance(float distance) {
+    riseTargetY = position.y - distance;
   }
   
   void checkEdges() {

@@ -18,7 +18,7 @@ void setup() {
   ball = loadImage("Ball.png");
   playerBracket = loadImage("Player-Bracket.png");
   
-  gravity = new PVector(0, 0.5);
+  gravity = new PVector(0, 0.2);
   gameBall = new Ball(width / 2.0, 120);
   player = new Player(playerBracket, width / 2.0, height - 80);
 }
