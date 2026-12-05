@@ -6,6 +6,7 @@ PImage ball;
 
 float swingTime = 0;
 Ball gameBall;
+Player player;
 PVector gravity;
 boolean gameOver = false;
 
@@ -19,6 +20,7 @@ void setup() {
   
   gravity = new PVector(0, 0.25);
   gameBall = new Ball(width / 2.0, 120);
+  player = new Player(playerBracket, width / 2.0, height - 80);
 }
 
 void draw() {
@@ -31,14 +33,17 @@ void draw() {
   image(opponent, 0, 0);
   popMatrix();
   
-  image(opponentBracket, 100, 200);
   image(playerBracket, mouseX, mouseY - 50);
   
   gameBall.applyforce(gravity);
   gameBall.update();
+  player.checkCollision(gameBall);
   gameBall.checkEdges();
   gameBall.display();
   swingTime += 0.05;
+  
+  player.update();
+  player.display();
   
   swingTime += 0.05;
 }
