@@ -34,6 +34,7 @@ void draw() {
   popMatrix();
   
   image(playerBracket, mouseX, mouseY - 50);
+  opponentBracket();
   
   gameBall.update();
   player.checkCollision(gameBall);
@@ -43,4 +44,8 @@ void draw() {
   player.display();
   
   swingTime += 0.05;
+}
+
+void opponentBracket() {
+  image(opponentBracket, gameBall.position.x, gameBall.position.y + 30);
 }
