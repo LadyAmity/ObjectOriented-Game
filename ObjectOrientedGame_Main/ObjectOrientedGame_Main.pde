@@ -5,6 +5,9 @@ PImage opponent;
 PImage ball;
 
 float swingTime = 0;
+Ball gameBall;
+PVector gravity;
+boolean gameOver = false;
 
 void setup() {
   size(400, 500);
@@ -13,6 +16,9 @@ void setup() {
   opponentBracket = loadImage("Opponent-Bracket.png");
   ball = loadImage("Ball.png");
   playerBracket = loadImage("Player-Bracket.png");
+  
+  gravity = new PVector(0, 0.25);
+  gameBall = new Ball(width / 2.0, 120);
 }
 
 void draw() {
@@ -27,6 +33,12 @@ void draw() {
   
   image(opponentBracket, 100, 200);
   image(playerBracket, mouseX, mouseY - 50);
+  
+  gameBall.applyforce(gravity);
+  gameBall.update();
+  gameBall.checkEdges();
+  gameBall.display();
+  swingTime += 0.05;
   
   swingTime += 0.05;
 }
