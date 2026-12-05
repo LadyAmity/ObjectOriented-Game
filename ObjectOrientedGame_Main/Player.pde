@@ -30,13 +30,9 @@ class Player {
     
     boolean hitX = b.position.x + radius > left && b.position.x - radius < right;
     boolean hitY = b.position.y + radius > top && b.position.y - radius < bottom;
-    boolean validSize = b.size >= 35 && b.size <= 50;
     
-    if (hitX && hitY && b.velocity.y > 0 && validSize) {
-      b.position.y = top - radius;
-      b.velocity.y = -abs(b.velocity.y) * 1.05 - 2.0;
-      b.setRiseDistance(250);
-      b.sizeSpeed = -abs(b.sizeSpeed) * 1.5;
+    if (hitX && hitY && b.comingToPlayer && b.size >= 45) {
+      b.returnToOpponent(random(100, 300), random(100, 400));
     }
   }
 }

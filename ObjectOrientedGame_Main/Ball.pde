@@ -1,57 +1,61 @@
 class Ball {
   PVector position;
-  PVector velocity;
-  PVector acceleration;
+  PVector startPos;
+  PVector targetPos;
+  
+  float t = 0;
+  float shotSpeed = 0.018;
+  float arcHeight = 90;
+  boolean comingToPlayer = true;
   
   float size;
-  float sizeSpeed;
-  float minSize;
-  float maxSize;
-  float riseTargetY = -1;
+  float minSize = 18;
+  float maxSize = 60;
   
-  Ball(float startX, float startY) {
-    position = new PVector(startX, startY);
-    velocity = new PVector(random(-2.5, 2.5), random(-2,0));
-    acceleration = new PVector(0, 0);
-    
-    minSize = 15;
-    maxSize = 60;
+  Ball(float oppX, float oppY) {
+    position = new PVector(oppX, oppY);
+    startPos = new PVector(oppX, oppY);
+    targetPos = new PVector(random(80, width - 80), height - 90);
     size = minSize;
-    sizeSpeed = 0.5;
   }
   
-  void applyforce(PVector force) {
-    acceleration. add(new PVector(force.x, force.y));
+  void returnToOpponent(float oppX, float oppY) {
+    comingToPlayer = false;
+    t = 0;
+    startPos.set(position.x, position.y);
+    targetPos.set(oppX, oppY);
+  }
+  
+  void serveToPlayer() {
+    comingToPlayer = true;
+    t = 0;
+    startPos.set(position.x, position.y);
+    targetPos.set(random(70, width - 70), height - 80);
   }
   
   void update() {
-    velocity.add(acceleration);
-    position.add(velocity);
-    acceleration.set(0,0);
-    
-    size = size + sizeSpeed;
-    if(size >= maxSize || size <+ minSize) {
-      size = constrain(size, minSize, maxSize);
-      sizeSpeed *= -1;
-    }
-    
-    if (riseTargetY >= 0 && position.y <= riseTargetY && velocity.y < 0) {
-      position.y = riseTargetY;
-      velocity.y = 0;
-      riseTargetY = -1;
-    }
-  }
-  
-  void setRiseDistance(float distance) {
-    riseTargetY = position.y - distance;
-  }
-  
-  void checkEdges() {
-    float radius = size / 2.0;
-    
-    if (position.x + radius < 0 || position.x - radius > width ||
-        position.y + radius < 0 || position.y - radius > height) {
-      gameOver = true;
+    t += shotSpeed;
+    float clampedT = constrain(t, 0, 1);
+
+    float linearX = startPos.x + (targetPos.x - startPos.x) * t;
+    float linearY = startPos.y + (targetPos.y - startPos.y) * t;
+    float lobOffset = sin(clampedT * PI) * arcHeight;
+
+    position.x = linearX;
+    position.y = linearY - lobOffset;
+
+    if (comingToPlayer) {
+      size = minSize + (maxSize - minSize) * clampedT;
+
+      if (t >= 1.15 || position.y - size / 2.0 > height) {
+        gameOver = true;
+      }
+    } else {
+      size = maxSize + (minSize - maxSize) * clampedT;
+
+      if (t >= 1.0) {
+        serveToPlayer();
+      }
     }
   }
   

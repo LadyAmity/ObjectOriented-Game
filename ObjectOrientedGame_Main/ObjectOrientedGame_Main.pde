@@ -35,12 +35,9 @@ void draw() {
   
   image(playerBracket, mouseX, mouseY - 50);
   
-  gameBall.applyforce(gravity);
   gameBall.update();
   player.checkCollision(gameBall);
-  gameBall.checkEdges();
   gameBall.display();
-  swingTime += 0.05;
   
   player.update();
   player.display();
