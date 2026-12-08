@@ -20,7 +20,7 @@ class Player {
       image(player, position.x, position.y);
   }
   
-  void checkCollision(Ball b) {
+  boolean checkCollision(Ball b) {
     float radius = b.size / 2.0;
     
     float left = position.x - w / 2.0;
@@ -33,6 +33,8 @@ class Player {
     
     if (hitX && hitY && b.comingToPlayer && b.size >= 45) {
       b.returnToOpponent(random(100, 300), random(100, 400));
+      return true;
     }
+    return false;
   }
 }

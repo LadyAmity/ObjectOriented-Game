@@ -4,7 +4,7 @@ class Ball {
   PVector targetPos;
   
   float t = 0;
-  float shotSpeed = 0.018;
+  float shotSpeed = 0.04;
   float arcHeight = 90;
   boolean comingToPlayer = true;
   
