@@ -41,18 +41,18 @@ void draw() {
       score++;
     }
     gameBall.display();
+    player.update();
+    player.display();
     swingTime += 0.05;
   } else {
     fill(255, 0, 0);
+    
     rect(0, 0, 400, 500);
     fill(0);
     textAlign(CENTER, CENTER);
     textSize(28);
     text("GAME OVER", width / 2.0, height / 2.0);
   }
-
-  player.update();
-  player.display();
 
   fill(0);
   textAlign(LEFT, TOP);
