@@ -1,4 +1,6 @@
+//Bee class
 class Bee {
+  //Variables
   float x;
   float baseY;
   float currentY;
@@ -12,7 +14,7 @@ class Bee {
     reset();
   }
 
-  // Spawns the bee off-screen to the left
+  // Spawns the bee off-screen to the left after it completes a lap and resets randomizes it's variables.
   void reset() {
     x = random(-600, -150);
     baseY = random(100, height - 100);
@@ -22,32 +24,32 @@ class Bee {
     wingOffset = random(TWO_PI);
   }
 
-  // Handles math, movement, and edge checking
+  // Handles math, movement, and edge checking.
   void update() {
     x += speed;
     currentY = baseY + sin(angle) * 50;
     angle += 0.05;
+    //if it's position is past the width, reset.
     if (x > width + 150) {
       reset();
     }
   }
 
-  // Draw the bee
+  // Draws the bee
   void display() {
     pushMatrix();
     translate(x, currentY);
     scale(beeScale);
 
-    // Animated Wings beind bee
+    // Animated Wings beind the bee.
     fill(255, 255, 255, 190);
     noStroke();
     float wingY = sin(frameCount * 0.8 + wingOffset) * 5;
     ellipse(0, -10 + wingY, 15, 20);
 
-    // Draws Bee.png and wings in front of bee.
+    // Draws the Bee with the wings in front of bee.
     image(bee, 0, 0, 40, 25);
     ellipse(-3, -10 + wingY, 15, 20);
-
     popMatrix();
   }
 }

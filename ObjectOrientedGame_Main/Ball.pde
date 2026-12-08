@@ -1,17 +1,20 @@
+//Ball class
 class Ball {
+  //Vectors
   PVector position;
   PVector startPos;
   PVector targetPos;
   
+  //Variables
   float t = 0;
-  float shotSpeed = 0.04;
+  float shotSpeed = 0.07;
   float arcHeight = 90;
   float size;
   float minSize = 18;
   float maxSize = 60;
-  
   boolean comingToPlayer = true;
   
+  //Constructor
   Ball(float oppX, float oppY) {
     position = new PVector(oppX, oppY);
     startPos = new PVector(oppX, oppY);
@@ -19,6 +22,7 @@ class Ball {
     size = minSize;
   }
   
+  // Sends the ball to opponent
   void returnToOpponent(float oppX, float oppY) {
     comingToPlayer = false;
     t = 0;
@@ -26,6 +30,7 @@ class Ball {
     targetPos.set(oppX, oppY);
   }
   
+  // Sends the ball to player
   void serveToPlayer() {
     comingToPlayer = true;
     t = 0;
@@ -33,6 +38,7 @@ class Ball {
     targetPos.set(random(70, width - 70), height - 80);
   }
   
+  //Updates the arc, size, amd miss check
   void update() {
     t += shotSpeed;
     float clampedT = constrain(t, 0, 1);
@@ -42,11 +48,13 @@ class Ball {
     position.y = (startPos.y + (targetPos.y - startPos.y) * t) - lobOffset;
 
     if (comingToPlayer) {
+      // When the ball is sent back the the play, it grows in size.
       size = minSize + (maxSize - minSize) * clampedT;
       if (t >= 1.15 || position.y - size / 2.0 > height) {
         gameOver = true;
       }
     } else {
+      // When the ball is sent back the the opponent, it shrinks in size.
       size = maxSize + (minSize - maxSize) * clampedT;
       if (t >= 1.0) {
         serveToPlayer();
@@ -54,6 +62,7 @@ class Ball {
     }
   }
   
+  //Draws the ball
   void display() {
     image(ball, position.x, position.y, size, size);
   }

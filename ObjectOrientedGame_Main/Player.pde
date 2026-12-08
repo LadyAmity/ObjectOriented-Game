@@ -1,9 +1,11 @@
 class Player {
+  //Variables for sprite, position, and size.
   PImage player;
   PVector position;
   float w;
   float h;
   
+  //Constructor
   Player(PImage img, float startX, float startY) {
     player = img;
     position = new PVector(startX, startY);
@@ -11,15 +13,18 @@ class Player {
     h = player.height;
   }
   
+  // Follow mouse and keep bracket inside screen bounds.
   void update() {
     position.x = constrain(mouseX, w / 2.0, width - w / 2.0);
     position.y = constrain(mouseY - 50, h / 2.0, height - h / 2.0);
   }
     
+  // Draws the player
   void display() {
       image(player, position.x, position.y);
   }
   
+  //Checks collision with ball.
   boolean checkCollision(Ball b) {
     float radius = b.size / 2.0;
     
