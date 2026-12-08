@@ -51,11 +51,21 @@ void draw() {
     fill(0);
     textAlign(CENTER, CENTER);
     textSize(28);
-    text("GAME OVER", width / 2.0, height / 2.0);
+    text("GAME OVER\nPress R to restart", width / 2.0, height / 2.0);
   }
 
   fill(0);
   textAlign(LEFT, TOP);
   textSize(22);
   text("Score: " + score, 16, 16);
+}
+
+void keyPressed() {
+  if (key == 'r' || key == 'R') {
+    score = 0;
+    swingTime = 0;
+    gameOver = false;
+    gameBall = new Ball(100, 200);
+    player = new Player(playerBracket, width / 2.0, height - 80);
+  }
 }
