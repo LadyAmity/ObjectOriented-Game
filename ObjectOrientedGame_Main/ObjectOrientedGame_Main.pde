@@ -6,12 +6,14 @@ PImage opponentBracket;
 PImage opponent;
 PImage ball;
 PImage bee;
+PImage start;
 
 int score = 0;
 float swingTime = 0;
 Ball gameBall;
 Player player;
 boolean gameOver = false;
+boolean gameStarted = false;
 
 void setup() {
   size(400, 500);
@@ -23,6 +25,7 @@ void setup() {
   ball = loadImage("Ball.png");
   playerBracket = loadImage("Player-Bracket.png");
   bee = loadImage("Bee.png");
+  start = loadImage("start.png");
 
   gameBall = new Ball(100, 200);
   player = new Player(playerBracket, width / 2.0, height - 80);
@@ -43,33 +46,45 @@ void draw() {
 
   image(opponentBracket, gameBall.position.x, gameBall.position.y + 30);
 
-  if (!gameOver) {
+if (!gameStarted) {
+    image(start, 200, 250);
+  } else if (!gameOver) {
+
     gameBall.update();
+    player.update();
     if (player.checkCollision(gameBall)) {
       score++;
     }
     gameBall.display();
-    player.update();
     player.display();
-    swingTime += 0.05;
     for (int i = 0; i < swarm.length; i++) {
-      swarm[i].update();
-      swarm[i].display();
+    swarm[i].update();
+    swarm[i].display();
     }
-  } else {
-    fill(255, 0, 0);
     
-    rect(0, 0, 400, 500);
+    swingTime += 0.05;
+
+    fill(0);
+    textAlign(LEFT, TOP);
+    textSize(22);
+    text("Score: " + score, 16, 16);
+  } else {
     fill(0);
     textAlign(CENTER, CENTER);
-    textSize(28);
-    text("GAME OVER\nPress R to restart", width / 2.0, height / 2.0);
+    textSize(24);
+    text("GAME OVER\nScore: " + score + "\nPress R to restart", width / 2.0, height / 2.0);
   }
 
   fill(0);
   textAlign(LEFT, TOP);
   textSize(22);
   text("Score: " + score, 16, 16);
+}
+
+void mousePressed() {
+  if (!gameStarted) {
+    gameStarted = true;
+  }
 }
 
 void keyPressed() {
