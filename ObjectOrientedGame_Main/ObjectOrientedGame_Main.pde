@@ -1,4 +1,6 @@
 Bee[] swarm = new Bee[3];
+Ball gameBall;
+Player player;
 
 PImage backGround;
 PImage playerBracket;
@@ -10,8 +12,6 @@ PImage start;
 
 int score = 0;
 float swingTime = 0;
-Ball gameBall;
-Player player;
 boolean gameOver = false;
 boolean gameStarted = false;
 
@@ -69,6 +69,8 @@ if (!gameStarted) {
     textSize(22);
     text("Score: " + score, 16, 16);
   } else {
+    fill(255, 0, 0);
+    rect(0, 0, 400, 500);
     fill(0);
     textAlign(CENTER, CENTER);
     textSize(24);

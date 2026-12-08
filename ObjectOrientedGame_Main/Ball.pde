@@ -6,11 +6,11 @@ class Ball {
   float t = 0;
   float shotSpeed = 0.04;
   float arcHeight = 90;
-  boolean comingToPlayer = true;
-  
   float size;
   float minSize = 18;
   float maxSize = 60;
+  
+  boolean comingToPlayer = true;
   
   Ball(float oppX, float oppY) {
     position = new PVector(oppX, oppY);
@@ -36,23 +36,18 @@ class Ball {
   void update() {
     t += shotSpeed;
     float clampedT = constrain(t, 0, 1);
-
-    float linearX = startPos.x + (targetPos.x - startPos.x) * t;
-    float linearY = startPos.y + (targetPos.y - startPos.y) * t;
     float lobOffset = sin(clampedT * PI) * arcHeight;
 
-    position.x = linearX;
-    position.y = linearY - lobOffset;
+    position.x = startPos.x + (targetPos.x - startPos.x) * t;
+    position.y = (startPos.y + (targetPos.y - startPos.y) * t) - lobOffset;
 
     if (comingToPlayer) {
       size = minSize + (maxSize - minSize) * clampedT;
-
       if (t >= 1.15 || position.y - size / 2.0 > height) {
         gameOver = true;
       }
     } else {
       size = maxSize + (minSize - maxSize) * clampedT;
-
       if (t >= 1.0) {
         serveToPlayer();
       }

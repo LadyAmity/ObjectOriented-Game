@@ -12,8 +12,8 @@ class Player {
   }
   
   void update() {
-    position.x = mouseX;
-    position.y = mouseY - 50;
+    position.x = constrain(mouseX, w / 2.0, width - w / 2.0);
+    position.y = constrain(mouseY - 50, h / 2.0, height - h / 2.0);
   }
     
   void display() {
