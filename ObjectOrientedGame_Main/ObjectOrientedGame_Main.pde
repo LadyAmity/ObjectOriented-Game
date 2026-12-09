@@ -5,11 +5,13 @@ Click to start game.
 Press r to restart.
 don't drop the ball.
 music from: https://pixabay.com/music/rock-energetic-593044/
+sound effect from: https://pixabay.com/sound-effects/film-special-effects-tennis-ball-hit-151257/
 */
 
 //Importing sound library + declaration
 import processing.sound.*;
 SoundFile music;
+SoundFile hit;
 
 
 // Assigns the objects and arraylist.
@@ -52,6 +54,7 @@ void setup() {
   
   //Load the soundfile
   music = new SoundFile(this, "atlasaudio-energetic-593044.mp3");
+  hit = new SoundFile(this, "soundreality-tennis-ball-hit-151257.mp3");
   music.play();
   music.amp(0.3);
   
@@ -83,8 +86,10 @@ void draw() {
     } else if (!gameOver) {
       gameBall.update();
       player.update();
-      //if the ball collides with the player, add a point to the score.
+      //if the ball collides with the player, add a point to the score and 
+      //play sound effect
       if (player.checkCollision(gameBall)) {
+        hit.play();
         score++;
       }
       //draws the displayers for player and ball.
