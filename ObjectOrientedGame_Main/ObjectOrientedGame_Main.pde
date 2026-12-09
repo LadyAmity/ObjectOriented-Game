@@ -4,7 +4,13 @@ Move your bracket around with your mouse and hit the ball back.
 Click to start game.
 Press r to restart.
 don't drop the ball.
+music from: https://pixabay.com/music/rock-energetic-593044/
 */
+
+//Importing sound library + declaration
+import processing.sound.*;
+SoundFile music;
+
 
 // Assigns the objects and arraylist.
 Bee[] swarm = new Bee[3];
@@ -43,6 +49,11 @@ void setup() {
   //New objects
   gameBall = new Ball(100, 200);
   player = new Player(playerBracket, width / 2.0, height - 80);
+  
+  //Load the soundfile
+  music = new SoundFile(this, "atlasaudio-energetic-593044.mp3");
+  music.play();
+  music.amp(0.3);
   
   // loop for bees. 
   for (int i = 0; i < swarm.length; i++) {
