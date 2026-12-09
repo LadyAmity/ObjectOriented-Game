@@ -2,11 +2,13 @@
 class Ball {
   //Vectors
   PVector position;
+  PVector velocity;
+  PVector acceleration;
   PVector startPos;
   PVector targetPos;
   
   //Variables
-  float t = 0;
+  float t = 0; //Progress timer
   float shotSpeed = 0.07;
   float arcHeight = 90;
   float size;
@@ -17,6 +19,8 @@ class Ball {
   //Constructor
   Ball(float oppX, float oppY) {
     position = new PVector(oppX, oppY);
+    velocity = new PVector(0, 0);
+    acceleration = new PVector(0, 0);
     startPos = new PVector(oppX, oppY);
     targetPos = new PVector(random(80, width - 80), height - 90);
     size = minSize;
@@ -40,13 +44,21 @@ class Ball {
   
   //Updates the arc, size, amd miss check
   void update() {
+    PVector prevPos = position.copy();
+    PVector prevVel = velocity.copy();
+    
     t += shotSpeed;
     float clampedT = constrain(t, 0, 1);
     float lobOffset = sin(clampedT * PI) * arcHeight;
 
     position.x = startPos.x + (targetPos.x - startPos.x) * t;
     position.y = (startPos.y + (targetPos.y - startPos.y) * t) - lobOffset;
-
+    
+    //Chnage in position in frame
+    //change in velocity
+    velocity = PVector.sub(position, prevPos);
+    acceleration = PVector.sub(velocity, prevVel);
+    
     if (comingToPlayer) {
       // When the ball is sent back the the play, it grows in size.
       size = minSize + (maxSize - minSize) * clampedT;

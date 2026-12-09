@@ -1,3 +1,11 @@
+/*
+In this game you play tennis/batminton with an npc.
+Move your bracket around with your mouse and hit the ball back.
+Click to start game.
+Press r to restart.
+don't drop the ball.
+*/
+
 // Assigns the objects and arraylist.
 Bee[] swarm = new Bee[3];
 Ball gameBall;
@@ -64,7 +72,7 @@ void draw() {
     } else if (!gameOver) {
       gameBall.update();
       player.update();
-      //if the ball collids with the player, add a point to the score.
+      //if the ball collides with the player, add a point to the score.
       if (player.checkCollision(gameBall)) {
         score++;
       }
@@ -87,6 +95,7 @@ void draw() {
       fill(0);
       textAlign(CENTER, CENTER);
       textSize(24);
+      // "/n" inserts line break apparently
       text("GAME OVER\nScore: " + score + "\nPress R to restart", width / 2.0, height / 2.0);
     }
     
