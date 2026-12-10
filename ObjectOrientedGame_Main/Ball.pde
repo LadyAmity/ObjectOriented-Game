@@ -1,6 +1,6 @@
 //Ball class
 class Ball {
-  //Vectors
+  //Vectors 
   PVector position;
   PVector velocity;
   PVector acceleration;
