@@ -19,7 +19,7 @@ class Bee {
     x = random(-600, -150);
     baseY = random(100, height - 100);
     angle = random(TWO_PI);
-    speed = random(2.5, 5.5);
+    speed = random(1.5, 3.5);
     beeScale = random(2.5, 4.0);
     wingOffset = random(TWO_PI);
   }

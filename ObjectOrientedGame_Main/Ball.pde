@@ -9,7 +9,7 @@ class Ball {
   
   //Variables
   float t = 0; //Progress timer
-  float shotSpeed = 0.07;
+  float shotSpeed = 0.03;
   float arcHeight = 90;
   float size;
   float minSize = 18;
